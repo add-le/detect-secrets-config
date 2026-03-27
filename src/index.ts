@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { stdout } from "node:process";
 import type { DetectSecretsConfig } from "./config.js";
@@ -5,20 +6,20 @@ import type { DetectSecretsConfig } from "./config.js";
 const config = readFileSync("detect-secrets.json", "utf-8");
 const configObj: DetectSecretsConfig = JSON.parse(config);
 
-stdout.write(
-  Object.entries(configObj)
-    .map(([key, value]) => {
-      return key.startsWith("$")
-        ? ""
-        : Array.isArray(value)
-          ? value.map((v) => `--${key} ${v}`).join(" ")
-          : typeof value === "boolean"
-            ? value
-              ? `--${key}`
-              : ""
-            : `--${key} ${value}`;
-    })
-    .join(" "),
-);
+const quote = (v: string) =>
+  /[\s"'\\$`!#&|;()<>]/.test(v) ? `'${v.replaceAll("'", "'\\''")}'` : v;
 
-stdout.end();
+const args = Object.entries(configObj)
+  .flatMap(([key, value]) => {
+    if (key.startsWith("$")) return [];
+    if (typeof value === "boolean") return value ? [`--${key}`] : [];
+    if (Array.isArray(value))
+      return value.map((v) => `--${key} ${quote(String(v))}`);
+    return [`--${key} ${quote(String(value))}`];
+  })
+  .join(" ");
+
+stdout.write(args);
+
+// Barrel typescript
+export type * from "./config.js";

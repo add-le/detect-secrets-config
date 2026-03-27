@@ -1,12 +1,16 @@
 {
   "name": "@myorga/myorga-detect-secrets",
   "version": "0.0.1",
+  "private": true,
   "description": "This helper provides a useful config cli for the detect secrets tool.",
   "keywords": [
     "cli",
     "helper",
     "detect-secrets",
     "bin"
+  ],
+  "files": [
+    "dist"
   ],
   "homepage": "https://bitbucket.org/myorga/myorga-detect-secrets#readme",
   "bugs": {
@@ -19,8 +23,15 @@
   "license": "MIT",
   "author": "myorga",
   "type": "module",
-  "main": "index.js",
-  "scripts": {},
+  "main": "dist/index.js",
+  "bin": {
+    "dsc": "dist/index.js",
+    "detect-secrets-config": "dist/index.js"
+  },
+  "scripts": {
+    "min:schema": "node -e \"process.stdout.write(JSON.stringify(require('./schema/detect-secrets.schema.json')))\" > dist/detect-secrets.schema.min.json",
+    "build": "npm run min:schema && tsc"
+  },
   "devDependencies": {
     "@tsconfig/strictest": "2.0.8",
     "@types/node": "24.12.0",
