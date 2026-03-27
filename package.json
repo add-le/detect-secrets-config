@@ -1,0 +1,30 @@
+{
+  "name": "@myorga/myorga-detect-secrets",
+  "version": "0.0.1",
+  "description": "This helper provides a useful config cli for the detect secrets tool.",
+  "keywords": [
+    "cli",
+    "helper",
+    "detect-secrets",
+    "bin"
+  ],
+  "homepage": "https://bitbucket.org/myorga/myorga-detect-secrets#readme",
+  "bugs": {
+    "url": "https://bitbucket.org/myorga/myorga-detect-secrets/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://bitbucket.org/myorga/myorga-detect-secrets.git"
+  },
+  "license": "MIT",
+  "author": "myorga",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {},
+  "devDependencies": {
+    "@tsconfig/strictest": "2.0.8",
+    "@types/node": "24.12.0",
+    "prettier": "3.8.1",
+    "typescript": "6.0.2"
+  }
+}
