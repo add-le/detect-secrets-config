@@ -1,41 +1,56 @@
 {
-  "name": "@myorga/myorga-detect-secrets",
+  "name": "detect-secrets-config",
   "version": "0.0.1",
-  "private": true,
-  "description": "This helper provides a useful config cli for the detect secrets tool.",
+  "description": "Keep the options of Yelp's detect-secrets in a JSON file checked by a schema, and turn them into command-line flags.",
   "keywords": [
     "cli",
-    "helper",
     "detect-secrets",
-    "bin"
+    "secrets",
+    "json-schema",
+    "config"
   ],
-  "files": [
-    "dist"
-  ],
-  "homepage": "https://bitbucket.org/myorga/myorga-detect-secrets#readme",
+  "homepage": "https://github.com/add-le/detect-secrets-config#readme",
   "bugs": {
-    "url": "https://bitbucket.org/myorga/myorga-detect-secrets/issues"
+    "url": "https://github.com/add-le/detect-secrets-config/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://bitbucket.org/myorga/myorga-detect-secrets.git"
+    "url": "git+https://github.com/add-le/detect-secrets-config.git"
   },
-  "license": "MIT",
-  "author": "myorga",
+  "license": "GPL-3.0-only",
+  "author": "add-le",
   "type": "module",
-  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
-    "dsc": "dist/index.js",
-    "detect-secrets-config": "dist/index.js"
+    "dsc": "dist/bin.js",
+    "detect-secrets-config": "dist/bin.js"
   },
   "scripts": {
-    "min:schema": "node -e \"process.stdout.write(JSON.stringify(require('./schema/detect-secrets.schema.json')))\" > dist/detect-secrets.schema.min.json",
-    "build": "npm run min:schema && tsc"
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build:schema": "node -e \"const fs = require('node:fs'); fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/detect-secrets.schema.min.json', JSON.stringify(require('./schema/detect-secrets.schema.json')))\"",
+    "build": "npm run clean && tsc && npm run build:schema",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/*.test.js",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=22"
   },
   "devDependencies": {
-    "@tsconfig/strictest": "2.0.8",
-    "@types/node": "24.12.0",
-    "prettier": "3.8.1",
-    "typescript": "6.0.2"
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "24.19.5",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
   }
 }

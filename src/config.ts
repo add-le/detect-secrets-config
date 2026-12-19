@@ -40,7 +40,10 @@ export type Plugin =
   | "TelegramBotTokenDetector"
   | "TwilioKeyDetector";
 
+/** Content of `detect-secrets.json`: each key is a long option of `detect-secrets scan`. */
 export interface DetectSecretsConfig {
+  /** Path or URL of the JSON schema, read by editors; never turned into a flag. */
+  "$schema"?: string;
   "all-files"?: boolean;
   "base64-limit"?: number;
   "baseline"?: string;
